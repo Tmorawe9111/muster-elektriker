@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muster Elektriker GmbH – Elektriker in Berlin</title>
+  <meta name="description" content="Ihr zuverlässiger Elektriker in Berlin. Hausinstallation, Reparaturen, Neubauten – schnell, sauber, professionell.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #1a1a2e;
+      --accent: #f5a623;
+      --accent2: #e8930f;
+      --light: #f8f9fa;
+      --text: #2d2d2d;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo { font-size: 18px; font-weight: 700; color: var(--primary); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: var(--white);
+      padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      text-decoration: none; transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--accent2); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--primary) 0%, #16213e 60%, #0f3460 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 100px 5% 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.4);
+      color: var(--accent); font-size: 13px; font-weight: 600;
+      padding: 6px 16px; border-radius: 100px; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 68px); font-weight: 800;
+      color: var(--white); line-height: 1.1; margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: clamp(16px, 2vw, 20px); color: rgba(255,255,255,0.75);
+      max-width: 560px; margin: 0 auto 40px;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: var(--white);
+      padding: 16px 32px; border-radius: 10px; font-size: 16px; font-weight: 600;
+      text-decoration: none; transition: all .2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,0.3);
+      padding: 16px 32px; border-radius: 10px; font-size: 16px; font-weight: 600;
+      text-decoration: none; transition: all .2s;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+    .hero-stats {
+      display: flex; gap: 48px; justify-content: center; flex-wrap: wrap;
+      margin-top: 64px; padding-top: 48px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat strong { display: block; font-size: 36px; font-weight: 800; color: var(--accent); }
+    .hero-stat span { font-size: 14px; color: rgba(255,255,255,0.6); }
+
+    /* SECTION BASE */
+    section { padding: 96px 5%; }
+    .section-label { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+    .section-title { font-size: clamp(28px, 4vw, 44px); font-weight: 800; color: var(--primary); line-height: 1.2; margin-bottom: 16px; }
+    .section-sub { font-size: 17px; color: var(--muted); max-width: 560px; }
+    .section-header { margin-bottom: 56px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-sub { margin: 0 auto; }
+
+    /* LEISTUNGEN */
+    .leistungen { background: var(--light); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 36px 32px; box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+    .card-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin-bottom: 20px;
+    }
+    .card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; color: var(--primary); }
+    .card p { font-size: 15px; color: var(--muted); line-height: 1.65; }
+
+    /* ÜBER UNS */
+    .ueber { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .ueber-img {
+      border-radius: 20px; overflow: hidden;
+      background: linear-gradient(135deg, var(--primary), #0f3460);
+      min-height: 480px; display: flex; align-items: center; justify-content: center;
+      font-size: 120px; position: relative;
+    }
+    .ueber-img::after {
+      content: '';
+      position: absolute; bottom: -1px; right: -1px;
+      width: 120px; height: 120px;
+      background: var(--accent);
+      border-radius: 20px 0 20px 0;
+    }
+    .ueber-content .section-sub { margin-bottom: 32px; }
+    .ueber-list { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+    .ueber-list li { display: flex; align-items: flex-start; gap: 14px; font-size: 15px; }
+    .ueber-list li::before {
+      content: '✓'; min-width: 24px; height: 24px;
+      background: var(--accent); color: white;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; margin-top: 2px;
+    }
+
+    /* WARUM WIR */
+    .warum { background: var(--primary); }
+    .warum .section-title { color: var(--white); }
+    .warum .section-sub { color: rgba(255,255,255,0.65); }
+    .warum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2px; background: rgba(255,255,255,0.08); border-radius: var(--radius); overflow: hidden; }
+    .warum-item { background: var(--primary); padding: 40px 32px; text-align: center; }
+    .warum-item .icon { font-size: 36px; margin-bottom: 16px; }
+    .warum-item h4 { font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .warum-item p { font-size: 14px; color: rgba(255,255,255,0.6); }
+
+    /* KONTAKT */
+    .kontakt-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .kontakt-info { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+    .kontakt-item { display: flex; gap: 16px; align-items: flex-start; }
+    .kontakt-item .icon { font-size: 22px; width: 48px; height: 48px; background: var(--light); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .kontakt-item h4 { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .kontakt-item p { font-size: 16px; color: var(--primary); font-weight: 500; }
+    .form { display: flex; flex-direction: column; gap: 16px; }
+    .form input, .form textarea, .form select {
+      width: 100%; padding: 14px 18px; border: 2px solid #e5e7eb;
+      border-radius: 10px; font-size: 15px; font-family: inherit;
+      transition: border-color .2s; background: var(--white); color: var(--text);
+    }
+    .form input:focus, .form textarea:focus, .form select:focus {
+      outline: none; border-color: var(--accent);
+    }
+    .form textarea { min-height: 140px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form button {
+      background: var(--accent); color: var(--white);
+      padding: 16px 32px; border: none; border-radius: 10px;
+      font-size: 16px; font-weight: 600; cursor: pointer;
+      transition: background .2s; font-family: inherit;
+    }
+    .form button:hover { background: var(--accent2); }
+
+    /* FOOTER */
+    footer {
+      background: var(--primary); color: rgba(255,255,255,0.6);
+      padding: 40px 5%; text-align: center; font-size: 14px;
+    }
+    footer strong { color: var(--white); }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 5%; }
+      .nav-links, .nav-cta { display: none; }
+      .ueber, .kontakt-wrap { grid-template-columns: 1fr; }
+      .ueber-img { min-height: 280px; font-size: 80px; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Muster <span>Elektriker</span></a>
+  <ul class="nav-links">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#ueber">Über uns</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="tel:+4930123456" class="nav-cta">📞 Jetzt anrufen</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">⚡ Ihr Elektriker in Berlin</div>
+    <h1>Elektroinstallation,<br>die <span>zuverlässig</span> trägt.</h1>
+    <p>Schnell, sauber und professionell — von der kleinen Reparatur bis zum Neubau. Seit über 20 Jahren Ihr Partner in Berlin.</p>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn-primary">✉️ Kostenloses Angebot</a>
+      <a href="tel:+4930123456" class="btn-outline">📞 +49 30 123 456</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>20+</strong><span>Jahre Erfahrung</span></div>
+      <div class="hero-stat"><strong>1.200+</strong><span>Projekte</span></div>
+      <div class="hero-stat"><strong>24h</strong><span>Reaktionszeit</span></div>
+      <div class="hero-stat"><strong>100%</strong><span>Festpreisgarantie</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEISTUNGEN -->
+<section class="leistungen" id="leistungen">
+  <div class="section-header center">
+    <p class="section-label">Unsere Leistungen</p>
+    <h2 class="section-title">Was wir für Sie tun</h2>
+    <p class="section-sub">Von der schnellen Reparatur bis zur kompletten Elektroinstallation — wir sind für jeden Auftrag gerüstet.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🏠</div>
+      <h3>Hausinstallation</h3>
+      <p>Neuinstallation, Umbau und Erweiterung von Elektroanlagen in Wohnungen und Häusern. Normgerecht und sauber.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔧</div>
+      <h3>Reparaturen</h3>
+      <p>Defekte Steckdosen, Leitungsstörungen, Sicherungsausfälle — wir kommen schnell und beheben das Problem dauerhaft.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💡</div>
+      <h3>Beleuchtung</h3>
+      <p>Planung und Installation moderner LED-Beleuchtung — für Privat, Büro und Gewerbe. Energiesparend und stilvoll.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏗️</div>
+      <h3>Neubau & Gewerbe</h3>
+      <p>Komplette Elektroplanung und -ausführung für Neubauprojekte, Büros und gewerbliche Objekte.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">☀️</div>
+      <h3>Photovoltaik</h3>
+      <p>Installation und Anschluss von Solaranlagen und Wallboxen für Elektroautos. Förderberatung inklusive.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛡️</div>
+      <h3>Prüfung & Wartung</h3>
+      <p>Regelmäßige DGUV-Prüfungen und Wartung elektrischer Anlagen für Privat und Gewerbe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER UNS -->
+<section id="ueber" style="padding: 96px 5%;">
+  <div class="ueber">
+    <div class="ueber-img">⚡</div>
+    <div class="ueber-content">
+      <p class="section-label">Über uns</p>
+      <h2 class="section-title">Berliner Handwerk mit Herzblut.</h2>
+      <p class="section-sub">Hans Muster gründete den Betrieb 2004 mit einem klaren Ziel: Elektroarbeit, auf die man sich verlassen kann — zu fairen Preisen, mit echtem Handwerk.</p>
+      <ul class="ueber-list">
+        <li>Meisterbetrieb mit über 20 Jahren Erfahrung in Berlin</li>
+        <li>Festpreise — keine bösen Überraschungen auf der Rechnung</li>
+        <li>Antwort innerhalb von 24 Stunden, Notfalldienst verfügbar</li>
+        <li>Alle Arbeiten nach VDE-Norm und aktuellen Sicherheitsstandards</li>
+        <li>Vertrauen von über 1.200 zufriedenen Kunden in Berlin</li>
+      </ul>
+      <a href="#kontakt" class="btn-primary">Jetzt Kontakt aufnehmen →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WARUM WIR -->
+<section class="warum">
+  <div class="section-header center">
+    <p class="section-label" style="color: var(--accent);">Warum Muster Elektriker</p>
+    <h2 class="section-title">Vier gute Gründe</h2>
+    <p class="section-sub">Was uns von anderen unterscheidet — nicht als Versprechen, sondern als gelebte Praxis.</p>
+  </div>
+  <div class="warum-grid">
+    <div class="warum-item">
+      <div class="icon">⚡</div>
+      <h4>Schnell vor Ort</h4>
+      <p>In Berlin in der Regel am selben oder nächsten Tag bei Ihnen.</p>
+    </div>
+    <div class="warum-item">
+      <div class="icon">💰</div>
+      <h4>Festpreise</h4>
+      <p>Angebot ist Angebot — keine versteckten Kosten, keine Überraschungen.</p>
+    </div>
+    <div class="warum-item">
+      <div class="icon">🏅</div>
+      <h4>Meisterbetrieb</h4>
+      <p>Alle Arbeiten werden von qualifizierten Elektrofachkräften ausgeführt.</p>
+    </div>
+    <div class="warum-item">
+      <div class="icon">♻️</div>
+      <h4>Sauber & ordentlich</h4>
+      <p>Wir hinterlassen keine Baustelle — Ihrer bleibt sauber, wie wir sie vorgefunden haben.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" style="padding: 96px 5%;">
+  <div class="kontakt-wrap">
+    <div>
+      <p class="section-label">Kontakt</p>
+      <h2 class="section-title">Kostenloses Angebot anfordern.</h2>
+      <p class="section-sub">Beschreiben Sie kurz Ihr Anliegen — wir melden uns innerhalb von 24 Stunden bei Ihnen.</p>
+      <div class="kontakt-info">
+        <div class="kontakt-item">
+          <div class="icon">📞</div>
+          <div><h4>Telefon</h4><p>+49 30 123 456</p></div>
+        </div>
+        <div class="kontakt-item">
+          <div class="icon">✉️</div>
+          <div><h4>E-Mail</h4><p>info@muster-elektriker.de</p></div>
+        </div>
+        <div class="kontakt-item">
+          <div class="icon">📍</div>
+          <div><h4>Standort</h4><p>Berlin & Umgebung</p></div>
+        </div>
+        <div class="kontakt-item">
+          <div class="icon">⏰</div>
+          <div><h4>Öffnungszeiten</h4><p>Mo–Fr 7:00–18:00 Uhr</p></div>
+        </div>
+      </div>
+    </div>
+    <form class="form" onsubmit="return false;">
+      <div class="form-row">
+        <input type="text" placeholder="Ihr Name *" required>
+        <input type="tel" placeholder="Telefonnummer *" required>
+      </div>
+      <input type="email" placeholder="E-Mail-Adresse">
+      <select>
+        <option value="">Art des Auftrags wählen…</option>
+        <option>Hausinstallation</option>
+        <option>Reparatur</option>
+        <option>Beleuchtung</option>
+        <option>Neubau / Gewerbe</option>
+        <option>Photovoltaik / Wallbox</option>
+        <option>Prüfung & Wartung</option>
+        <option>Sonstiges</option>
+      </select>
+      <textarea placeholder="Kurze Beschreibung Ihres Anliegens…"></textarea>
+      <button type="submit">✉️ Kostenlos anfragen</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Muster Elektriker GmbH</strong> · Berlin · <a href="tel:+4930123456">+49 30 123 456</a> · <a href="mailto:info@muster-elektriker.de">info@muster-elektriker.de</a></p>
+  <p style="margin-top: 8px;">© 2026 · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></p>
+</footer>
+
+</body>
+</html>
